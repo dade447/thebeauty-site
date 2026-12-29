@@ -256,7 +256,7 @@
     var filtered = C.treatments.filter(function (t) {
       if (!q && state.activeCat !== 'all' && t.cat !== state.activeCat) return false;
       if (!q) return true;
-      return (t.name + ' ' + t.group + ' ' + t.duration + ' r' + t.price).toLowerCase().indexOf(q) !== -1;
+      return (t.name + ' ' + t.group + ' ' + t.duration + ' ' + (t.variants || '') + ' r' + t.price).toLowerCase().indexOf(q) !== -1;
     });
 
     if (resultCountEl) {
@@ -275,7 +275,7 @@
     if (!filtered.length) {
       menuLedgerEl.innerHTML =
         '<div class="menu-empty"><p>No treatments match “' + escapeHtml(state.searchQuery) + '”.</p>' +
-        '<button type="button" class="btn btn--ink btn--sm" id="reset-menu-filter">View all 62 treatments</button></div>';
+        '<button type="button" class="btn btn--ink btn--sm" id="reset-menu-filter">View all ' + C.treatments.length + ' treatments</button></div>';
       var reset = $('#reset-menu-filter');
       if (reset) {
         reset.addEventListener('click', function () {
@@ -297,9 +297,11 @@
     menuLedgerEl.innerHTML = groups.map(function (g) {
       var rows = g.items.map(function (t) {
         var added = isSelected(t.id);
+        var varHtml = t.variants ? '<span style="display:block;font-size:12px;color:var(--ink-muted);margin-top:3px" class="tabular">' + escapeHtml(t.variants) + '</span>' : '';
         return (
           '<li class="menu-item">' +
             '<div><span class="menu-item__name">' + escapeHtml(t.name) + '</span>' +
+            varHtml +
             '<span class="menu-item__meta tabular"><span>' + escapeHtml(t.duration) + '</span><span>·</span>' +
             '<a class="menu-item__book" href="' + C.FRESHA_URL + '" target="_blank" rel="noopener">Book ↗</a></span></div>' +
             '<span class="menu-item__price tabular">' + (t.from ? '<small>from</small>' : '') + formatRand(t.price) + '</span>' +
@@ -699,7 +701,7 @@
   function setupCounter() {
     var counter = $('#review-counter');
     if (!counter || reduce) return;
-    var target = parseInt(counter.getAttribute('data-target'), 10) || 665, ran = false;
+    var target = parseInt(counter.getAttribute('data-target'), 10) || 725, ran = false;
     function run() {
       if (ran) return; ran = true;
       var start = performance.now(), dur = 1100;

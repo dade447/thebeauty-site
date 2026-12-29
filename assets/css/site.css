@@ -327,11 +327,11 @@ html.js:not(.rm) [data-reveal].is-revealed { opacity: 1; transform: translateY(0
 .mobile-drawer__foot { display: flex; flex-direction: column; gap: 12px; padding-top: 24px; }
 
 /* ==========================================================================
-   SECTION 1: HERO (Zero Redundancy · Instant First Paint · 5-Second Mobile Fold)
+   SECTION 1: HERO (Official Logo Lockup · Editorial Headline · 5.0 Star Seal)
    ========================================================================== */
 .hero {
   position: relative;
-  padding: calc(var(--nav-h) + clamp(32px, 5.5vh, 64px)) 0 clamp(48px, 7vh, 80px);
+  padding: calc(var(--nav-h) + clamp(24px, 4.2vh, 50px)) 0 clamp(44px, 6.5vh, 76px);
   background: var(--paper); overflow: clip;
   border-bottom: 1px solid var(--line);
 }
@@ -340,40 +340,55 @@ html.js:not(.rm) [data-reveal].is-revealed { opacity: 1; transform: translateY(0
   pointer-events: none; opacity: 0.65;
 }
 .hero__grid {
-  display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
-  gap: clamp(32px, 5vw, 72px); align-items: center;
+  display: grid; grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
+  gap: clamp(32px, 5vw, 76px); align-items: center;
 }
 .hero__meta-row {
   display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px;
-  font-size: 12.5px; color: var(--ink-muted); margin-bottom: 18px;
+  font-size: 12px; color: var(--ink-muted); margin-bottom: 20px;
 }
 .hero__meta-sep { width: 3px; height: 3px; border-radius: 50%; background: var(--line-strong); }
 
-.hero__title {
-  font-family: var(--f-serif); font-weight: 400;
-  font-size: clamp(2.65rem, 5.4vw, 4.75rem);
-  line-height: 1.04; letter-spacing: -0.02em; color: var(--ink);
+.hero__logo-row {
+  display: flex; align-items: center; gap: 20px; margin-bottom: 22px;
 }
-.hero__title em { font-style: italic; }
+.hero__official-logo {
+  width: clamp(88px, 9.5vw, 122px); height: auto;
+  mix-blend-mode: multiply; flex-shrink: 0;
+}
+.hero__logo-caption {
+  padding-left: 20px; border-left: 1px solid var(--line-strong);
+  font-size: 13px; color: var(--ink-muted); line-height: 1.5; max-width: 28ch;
+}
+.hero__logo-caption strong {
+  display: block; color: var(--ink); font-weight: 500; letter-spacing: 0.03em; margin-bottom: 2px;
+}
+
+.hero__title {
+  display: flex; flex-direction: column; gap: 6px;
+}
+.hero__display {
+  font-family: var(--f-brand); font-weight: 400;
+  font-size: clamp(3.3rem, 7vw, 6.2rem);
+  line-height: 0.93; letter-spacing: 0.04em; text-transform: uppercase;
+  color: var(--ink);
+}
+.hero__italic {
+  font-family: var(--f-serif); font-style: italic; font-weight: 400;
+  font-size: clamp(1.85rem, 3.6vw, 3.25rem);
+  line-height: 1.08; letter-spacing: -0.01em; color: var(--ink-muted);
+}
 
 .hero__lede {
   margin-top: 18px; max-width: 47ch;
-  font-size: clamp(15.5px, 1.12vw, 17.5px); color: var(--ink-muted);
+  font-size: clamp(15px, 1.1vw, 17px); color: var(--ink-muted);
 }
-
-.hero__trust {
-  margin-top: 22px; display: inline-flex; flex-wrap: wrap; align-items: center; gap: 10px;
-  font-size: 13.5px; color: var(--ink);
-}
-.hero__stars { display: inline-flex; gap: 2px; color: var(--ink); }
-.hero__stars svg { width: 14px; height: 14px; }
-.hero__trust span { color: var(--ink-muted); }
 
 .hero__ctas {
-  margin-top: 28px; display: flex; flex-wrap: wrap; align-items: center; gap: 12px;
+  margin-top: 26px; display: flex; flex-wrap: wrap; align-items: center; gap: 12px;
 }
 .hero__helper {
-  margin-top: 16px; display: inline-flex; align-items: center; gap: 8px;
+  margin-top: 15px; display: inline-flex; align-items: center; gap: 8px;
   font-size: 13px; font-weight: 450; color: var(--ink);
   border-bottom: 1px solid var(--line-strong); padding-bottom: 2px;
   transition: opacity 0.2s;
@@ -382,6 +397,40 @@ html.js:not(.rm) [data-reveal].is-revealed { opacity: 1; transform: translateY(0
 .hero__helper svg { width: 14px; height: 14px; }
 
 .hero__media-col { position: relative; }
+.hero__stamp {
+  position: absolute; left: -38px; top: 32px; z-index: 3;
+  width: 118px; height: 118px; border-radius: 50%;
+  background: var(--ink); color: var(--paper);
+  display: grid; place-items: center;
+  box-shadow: 0 20px 40px -12px rgba(20, 19, 18, 0.38);
+  transition: transform 0.38s var(--ease-expo), box-shadow 0.38s var(--ease-expo);
+}
+.hero__stamp:hover {
+  transform: scale(1.06);
+  box-shadow: 0 26px 48px -12px rgba(20, 19, 18, 0.46);
+}
+.hero__stamp-svg {
+  position: absolute; inset: 5px; width: calc(100% - 10px); height: calc(100% - 10px);
+  animation: slowSpin 28s linear infinite;
+}
+.hero__stamp-svg text {
+  fill: var(--paper); font-size: 17.5px; letter-spacing: 0.14em; text-transform: uppercase;
+}
+.hero__stamp-core {
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px;
+}
+.hero__stamp-val {
+  font-family: var(--f-serif); font-size: 27px; font-weight: 500; line-height: 0.95;
+}
+.hero__stamp-stars {
+  display: inline-flex; gap: 1.5px; color: var(--paper); opacity: 0.92;
+}
+.hero__stamp-stars svg { width: 8.5px; height: 8.5px; }
+
+@keyframes slowSpin {
+  to { transform: rotate(360deg); }
+}
+
 .hero__figure {
   position: relative; border-radius: var(--r-lg); overflow: hidden;
   background: var(--limestone); border: 1px solid var(--line);
@@ -968,6 +1017,7 @@ html.js:not(.rm) [data-reveal].is-revealed { opacity: 1; transform: translateY(0
   .hero__grid, .studio-card, .reviews-head, .mobile-card, .visit-grid, .footer-top {
     grid-template-columns: 1fr;
   }
+  .hero__stamp { left: auto; right: 18px; top: -28px; width: 106px; height: 106px; }
   .triptych { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .rating-card { justify-self: start; }
   .team-grid { grid-template-columns: 1fr; }
@@ -990,7 +1040,13 @@ html.js:not(.rm) [data-reveal].is-revealed { opacity: 1; transform: translateY(0
 }
 
 @media (max-width: 520px) {
-  .hero { padding-top: calc(var(--nav-h) + 22px); }
+  .hero { padding-top: calc(var(--nav-h) + 20px); }
+  .hero__logo-row { gap: 14px; margin-bottom: 18px; }
+  .hero__official-logo { width: 78px; }
+  .hero__logo-caption { padding-left: 14px; font-size: 12.5px; }
+  .hero__stamp { width: 96px; height: 96px; right: 12px; top: -22px; }
+  .hero__stamp-val { font-size: 23px; }
+  .hero__stamp-stars svg { width: 7.5px; height: 7.5px; }
   .hero__ctas .btn { width: 100%; }
   .shade-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .footer-cols { grid-template-columns: 1fr; }

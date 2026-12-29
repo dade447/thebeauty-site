@@ -1,51 +1,13 @@
-# The Beauty Midrand — thebeauty.co.za
+# The Beauty Midrand — `thebeauty.co.za` (Noir & Blanc Monochrome Edition)
 
-Static site served by GitHub Pages. No build step: edit the files and push.
+Branch: **`redesign/antigravity-monochrome`**  
+Zero-build static site ready for GitHub Pages.
 
-**Concept: the brushstroke ring.** The ring from the logo is the thread through the whole site.
-In the hero it is painted live in liquid gold (a WebGL shader) and catches the light wherever the
-pointer is; it frames each ritual, circles the active menu tab, draws itself around links on hover,
-and turns up again on the team monograms, the map pin and the 404 page.
-
-```
-index.html                 the page: hero, marquee, welcome, rituals (face, body, nails),
-                           menu & prices, reviews, team, mobile visits, visit (hours + map), footer
-404.html                   "wandered off for a pedicure" page (GitHub Pages serves it automatically)
-assets/css/site.css        design tokens at the top, then one block per section in page order
-assets/js/main.js          hours and live open/closed status, menu tabs, mobile menu, reviews rail,
-                           smooth scrolling and all motion (the page is complete without it)
-assets/js/ring.js          the liquid-gold brush ring shader in the hero
-assets/js/rituals.js       the three ritual artworks: pearl (face), silk (body), gel swatch fan (nails)
-assets/vendor/             GSAP 3.13: core, ScrollTrigger, ScrollSmoother, SplitText, DrawSVG
-                           (self-hosted; GSAP and its plugins are free to use)
-assets/fonts/              Anton, Bodoni Moda, Outfit (Latin subsets, OFL licences)
-images/                    the original logo files (logo-dark.jpg is used in the footer)
-favicon.png                unchanged
-og-image.jpg               1200 × 630 link preview for WhatsApp and social media
-```
-
-## Brand
-Ink `#0C0A09`, bone `#F4EFE7`, gold `#C9A96E` (highlight `#EAD5A6`, deep `#9A7840`).
-Anton for the name and big words (as in the logo), Bodoni Moda for headings and prices,
-Outfit for reading.
-
-## Common edits
-- **Prices and treatments**: the menu is in `index.html` inside `<section class="menu">`. Each
-  treatment is one `<li>` with its name, time and price. The short lists in the three ritual
-  panels (search `class="mini"`) repeat a few of those prices, so update them together.
-- **Opening hours**: change them in four places: the `HOURS` line near the top of
-  `assets/js/main.js` (drives the live "Open now" status), the hours table in `index.html`
-  (search `hours__table`), the footer hours, and `openingHoursSpecification` in the JSON-LD at the
-  top of `index.html`.
-- **Rating and review count**: search `665` in `index.html` (hero chip, welcome badge, reviews,
-  meta description and the link-preview line).
-- **Reviews**: each card is an `<li class="review">` in the reviews section.
-- **Phone / WhatsApp**: search `27815942178`.
-- **Booking link**: search `fresha.com` (every Book button points to the Fresha page).
-
-## Performance and accessibility
-No photos: the artwork is drawn in code. About 200 KB of scripts before compression (most of it
-GSAP) plus about 110 KB of fonts. The hero shader and the ritual canvases pause when off-screen,
-and the shader drops its resolution on slow devices. Visitors with "reduce motion" switched on get
-a still, complete page with no smooth scrolling, custom cursor or animation. Menu categories are
-keyboard tabs (arrow keys, Home, End); the reviews rail scrolls with the arrow keys.
+## Design Direction
+Built directly around the salon's official black-and-white brushstroke logos (`images/logo-light.jpg` and `images/logo-dark.jpg`) with zero gold accents:
+- **Pure Monochrome Gallery Palette** (`assets/css/site.css`): Crisp cotton paper (`#FAF9F7`), stark white (`#FFFFFF`), and deep obsidian ink (`#0A0A0A`), paired with `Anton`, `Bodoni Moda`, and `Outfit`.
+- **Sumi-e Ink & Paper Light WebGL Canvas** (`assets/js/ink-webgl.js`): Subtle, pointer-reactive monochrome light ripples across the gallery-white hero background.
+- **Fine-Art Black & White Photography** (`images/bw-*.webp`): Four custom silver-gelatin editorial images matching the black-and-white logos.
+- **Interactive Ritual Gallery Index**: Sticky monochrome photo stage that cross-fades cleanly as you switch between `01 Face & Skin`, `02 Body & Calm`, and `03 Hands & Feet`.
+- **The Colour Bar**: Minimalist monochrome plinth where the 10 studio nail lacquers become the sole deliberate pop of colour, with live pointer-tracked specular light, finish & silhouette controls.
+- **Searchable 62-Treatment Ledger, Visit Builder & Ritual Concierge** (`assets/js/menu-data.js`, `assets/js/main.js`): Live search, category tabs, total time & Rand estimator, pre-filled WhatsApp booking composer, 2-step Ritual Matcher, filterable Fresha reviews, mobile-visit occasion builder, and live SAST salon status.

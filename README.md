@@ -6,7 +6,7 @@ Zero-build static site ready for GitHub Pages. Edit the files and push.
 ## Architecture & Highlights
 - **Editorial Visual System** (`assets/css/site.css`): Alternating warm silk alabaster (`#FBF8F3`), architectural travertine (`#F2EBE0`), deep obsidian espresso (`#110E0C`), and champagne gold (`#C5A059`), paired with `Anton`, `Cormorant Garamond` / `Bodoni Moda`, and `Outfit`.
 - **Ambient WebGL Hero** (`assets/js/ambient-webgl.js`): Custom fragment shader rendering slow champagne-gold light caustics over obsidian espresso, responding smoothly to pointer movement and pausing automatically when off-screen.
-- **Single-Source Treatment Catalog** (`assets/js/menu-data.js`): All 49 Fresha treatments across 9 categories, ritual highlights, curated gel shades, and concierge pairing rules live in one file so prices and durations stay in sync everywhere.
+- **Single-Source Treatment Catalog** (`assets/js/menu-data.js`): All 56 live Fresha treatments across 8 categories, ritual highlights, curated gel shades, and concierge pairing rules live in one file so prices and durations stay in sync everywhere.
 - **Interactive UX** (`assets/js/main.js`):
   - **Interactive Gel Shade & Finish Studio**: 10 curated shades, 3 finishes (High-Gloss, Velvet Matte, Pearl Chrome), 3 silhouettes (Almond, Square, Coffin), and real-time pointer-tracked specular light.
   - **Searchable Treatment Ledger & Visit Builder**: Live search, category filters, and `+ Add` buttons that calculate total estimated duration and Rand total, generating a pre-filled WhatsApp ritual booking message or Fresha link.
@@ -21,7 +21,7 @@ index.html                   Full editorial page, modals, visit drawer & JSON-LD
 404.html                     Matching Atelier 404 page
 assets/css/site.css          Complete design system & responsive layout
 assets/js/ambient-webgl.js   Hero WebGL champagne caustic shader
-assets/js/menu-data.js       All 62 treatments, gel shades & concierge recommendations
+assets/js/menu-data.js       All 56 live Fresha treatments, gel shades & concierge recommendations
 assets/js/main.js            Interactive logic, Visit Builder, live hours & GSAP motion
 assets/vendor/               Self-hosted GSAP 3.13 + ScrollTrigger
 assets/fonts/                Self-hosted Anton, Bodoni Moda & Outfit webfonts

@@ -442,7 +442,7 @@
       var matchCat = state.activeCat === 'all' || t.cat === state.activeCat;
       if (!matchCat) return false;
       if (!q) return true;
-      return (t.name + ' ' + t.group + ' ' + t.duration + ' r' + t.price).toLowerCase().indexOf(q) !== -1;
+      return (t.name + ' ' + t.group + ' ' + t.duration + ' ' + (t.variants || '') + ' r' + t.price).toLowerCase().indexOf(q) !== -1;
     });
 
     if (resultCountEl) {
@@ -483,10 +483,12 @@
     menuLedgerEl.innerHTML = groups.map(function (g) {
       var rows = g.items.map(function (t) {
         var added = isSelected(t.id);
+        var varHtml = t.variants ? '<span style="display:block;font-size:12px;color:var(--text-dark-muted);margin-top:3px" class="tabular">' + escapeHtml(t.variants) + '</span>' : '';
         return (
           '<li class="menu-item">' +
             '<div class="menu-item__info">' +
               '<span class="menu-item__name">' + escapeHtml(t.name) + '</span>' +
+              varHtml +
               '<span class="menu-item__meta tabular">' +
                 '<span>' + escapeHtml(t.duration) + '</span>' +
                 '<span>·</span>' +
@@ -957,7 +959,7 @@
   function setupReviewCounter() {
     var counter = $('#review-counter');
     if (!counter || reduce) return;
-    var target = parseInt(counter.getAttribute('data-target'), 10) || 665;
+    var target = parseInt(counter.getAttribute('data-target'), 10) || 725;
     var started = false;
     function run() {
       if (started) return;

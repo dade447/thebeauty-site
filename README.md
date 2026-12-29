@@ -1,51 +1,29 @@
-# The Beauty Midrand — thebeauty.co.za
+# The Beauty Midrand — `thebeauty.co.za` (Atelier Redesign)
 
-Static site served by GitHub Pages. No build step: edit the files and push.
+Branch: **`redesign/antigravity-atelier`**  
+Zero-build static site ready for GitHub Pages. Edit the files and push.
 
-**Concept: the brushstroke ring.** The ring from the logo is the thread through the whole site.
-In the hero it is painted live in liquid gold (a WebGL shader) and catches the light wherever the
-pointer is; it frames each ritual, circles the active menu tab, draws itself around links on hover,
-and turns up again on the team monograms, the map pin and the 404 page.
+## Architecture & Highlights
+- **Editorial Visual System** (`assets/css/site.css`): Alternating warm silk alabaster (`#FBF8F3`), architectural travertine (`#F2EBE0`), deep obsidian espresso (`#110E0C`), and champagne gold (`#C5A059`), paired with `Anton`, `Cormorant Garamond` / `Bodoni Moda`, and `Outfit`.
+- **Ambient WebGL Hero** (`assets/js/ambient-webgl.js`): Custom fragment shader rendering slow champagne-gold light caustics over obsidian espresso, responding smoothly to pointer movement and pausing automatically when off-screen.
+- **Single-Source Treatment Catalog** (`assets/js/menu-data.js`): All 49 Fresha treatments across 9 categories, ritual highlights, curated gel shades, and concierge pairing rules live in one file so prices and durations stay in sync everywhere.
+- **Interactive UX** (`assets/js/main.js`):
+  - **Interactive Gel Shade & Finish Studio**: 10 curated shades, 3 finishes (High-Gloss, Velvet Matte, Pearl Chrome), 3 silhouettes (Almond, Square, Coffin), and real-time pointer-tracked specular light.
+  - **Searchable Treatment Ledger & Visit Builder**: Live search, category filters, and `+ Add` buttons that calculate total estimated duration and Rand total, generating a pre-filled WhatsApp ritual booking message or Fresha link.
+  - **2-Step Ritual Concierge**: Recommends tailored treatment pairings based on available time and mood.
+  - **Live SAST Salon Status**: Real-time open/closing/closed state in `Africa/Johannesburg` time with today's hours highlighted.
+  - **Mobile Visit Occasion Composer**: Dynamic WhatsApp enquiries for home pamper sessions, bridal parties, and group events.
+- **Bespoke Editorial Imagery & Official Logos** (`images/`): Five sunlit luxury editorial photographs (WebP + JPEG fallbacks) paired seamlessly with the original `images/logo-light.jpg` and `images/logo-dark.jpg`.
 
+## File Map
 ```
-index.html                 the page: hero, marquee, welcome, rituals (face, body, nails),
-                           menu & prices, reviews, team, mobile visits, visit (hours + map), footer
-404.html                   "wandered off for a pedicure" page (GitHub Pages serves it automatically)
-assets/css/site.css        design tokens at the top, then one block per section in page order
-assets/js/main.js          hours and live open/closed status, menu tabs, mobile menu, reviews rail,
-                           smooth scrolling and all motion (the page is complete without it)
-assets/js/ring.js          the liquid-gold brush ring shader in the hero
-assets/js/rituals.js       the three ritual artworks: pearl (face), silk (body), gel swatch fan (nails)
-assets/vendor/             GSAP 3.13: core, ScrollTrigger, ScrollSmoother, SplitText, DrawSVG
-                           (self-hosted; GSAP and its plugins are free to use)
-assets/fonts/              Anton, Bodoni Moda, Outfit (Latin subsets, OFL licences)
-images/                    the original logo files (logo-dark.jpg is used in the footer)
-favicon.png                unchanged
-og-image.jpg               1200 × 630 link preview for WhatsApp and social media
+index.html                   Full editorial page, modals, visit drawer & JSON-LD SEO
+404.html                     Matching Atelier 404 page
+assets/css/site.css          Complete design system & responsive layout
+assets/js/ambient-webgl.js   Hero WebGL champagne caustic shader
+assets/js/menu-data.js       All 62 treatments, gel shades & concierge recommendations
+assets/js/main.js            Interactive logic, Visit Builder, live hours & GSAP motion
+assets/vendor/               Self-hosted GSAP 3.13 + ScrollTrigger
+assets/fonts/                Self-hosted Anton, Bodoni Moda & Outfit webfonts
+images/                      Official salon logos + 5 bespoke editorial images
 ```
-
-## Brand
-Ink `#0C0A09`, bone `#F4EFE7`, gold `#C9A96E` (highlight `#EAD5A6`, deep `#9A7840`).
-Anton for the name and big words (as in the logo), Bodoni Moda for headings and prices,
-Outfit for reading.
-
-## Common edits
-- **Prices and treatments**: the menu is in `index.html` inside `<section class="menu">`. Each
-  treatment is one `<li>` with its name, time and price. The short lists in the three ritual
-  panels (search `class="mini"`) repeat a few of those prices, so update them together.
-- **Opening hours**: change them in four places: the `HOURS` line near the top of
-  `assets/js/main.js` (drives the live "Open now" status), the hours table in `index.html`
-  (search `hours__table`), the footer hours, and `openingHoursSpecification` in the JSON-LD at the
-  top of `index.html`.
-- **Rating and review count**: search `665` in `index.html` (hero chip, welcome badge, reviews,
-  meta description and the link-preview line).
-- **Reviews**: each card is an `<li class="review">` in the reviews section.
-- **Phone / WhatsApp**: search `27815942178`.
-- **Booking link**: search `fresha.com` (every Book button points to the Fresha page).
-
-## Performance and accessibility
-No photos: the artwork is drawn in code. About 200 KB of scripts before compression (most of it
-GSAP) plus about 110 KB of fonts. The hero shader and the ritual canvases pause when off-screen,
-and the shader drops its resolution on slow devices. Visitors with "reduce motion" switched on get
-a still, complete page with no smooth scrolling, custom cursor or animation. Menu categories are
-keyboard tabs (arrow keys, Home, End); the reviews rail scrolls with the arrow keys.

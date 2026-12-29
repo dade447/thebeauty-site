@@ -94,8 +94,8 @@
      2. INTERACTIVE RITUAL GALLERY ACCORDION + STICKY B&W STAGE
      ======================================================================== */
   var STAGE_META = {
-    face: { title: '01 · Face & Skin', sub: 'Peels · Facials · Brows' },
-    body: { title: '02 · Body & Calm', sub: 'Swedish · Aromatherapy · Waxing' },
+    face: { title: '01 · Face & Skin', sub: 'Facials · Peels · Brows' },
+    body: { title: '02 · Body & Waxing', sub: 'Face · Intimate · Legs & Arms' },
     nails: { title: '03 · Hands & Feet', sub: 'Gel · Overlays · Pedi Peels' }
   };
 
@@ -373,7 +373,7 @@
   renderColourBar();
 
   /* ========================================================================
-     5. SEARCHABLE 62-TREATMENT LEDGER
+     5. SEARCHABLE 56-TREATMENT LEDGER
      ======================================================================== */
   var menuTabsEl = $('#menu-tabs'), menuLedgerEl = $('#menu-ledger');
   var searchInput = $('#menu-search-input'), searchClear = $('#menu-search-clear'), resultCountEl = $('#menu-result-count');
@@ -411,7 +411,7 @@
     var filtered = C.treatments.filter(function (t) {
       if (state.activeCat !== 'all' && t.cat !== state.activeCat) return false;
       if (!q) return true;
-      return (t.name + ' ' + t.group + ' ' + t.duration + ' r' + t.price).toLowerCase().indexOf(q) !== -1;
+      return (t.name + ' ' + t.group + ' ' + t.duration + ' ' + (t.variants || '') + ' r' + t.price).toLowerCase().indexOf(q) !== -1;
     });
 
     if (resultCountEl) {
@@ -445,9 +445,11 @@
     menuLedgerEl.innerHTML = groups.map(function (g) {
       var rows = g.items.map(function (t) {
         var added = isSelected(t.id);
+        var varHtml = t.variants ? '<span style="display:block;font-size:12px;color:var(--slate);margin-top:3px" class="tabular">' + escapeHtml(t.variants) + '</span>' : '';
         return (
           '<li class="menu-item">' +
             '<div><span class="menu-item__name">' + escapeHtml(t.name) + '</span>' +
+            varHtml +
             '<span class="menu-item__meta tabular"><span>' + escapeHtml(t.duration) + '</span><span>·</span>' +
             '<a class="menu-item__book" href="' + C.FRESHA_URL + '" target="_blank" rel="noopener">Book ↗</a></span></div>' +
             '<span class="menu-item__price tabular">' + (t.from ? '<small>from</small>' : '') + formatRand(t.price) + '</span>' +
@@ -768,7 +770,7 @@
   function setupCounter() {
     var counter = $('#review-counter');
     if (!counter || reduce) return;
-    var target = parseInt(counter.getAttribute('data-target'), 10) || 665, ran = false;
+    var target = parseInt(counter.getAttribute('data-target'), 10) || 725, ran = false;
     function run() {
       if (ran) return; ran = true;
       var G = window.gsap;
